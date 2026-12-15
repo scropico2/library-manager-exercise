@@ -31,3 +31,24 @@ function printLibrary() {
 }
 
 printLibrary();
+
+// STEP 3 (function)
+
+function addBook(title, author, year, pages) {
+  const newObj = {
+    id: library.length + 1,
+    title: title,
+    author: author,
+    year: year,
+    pages: pages,
+    isRead: false,
+    rating: null,
+  };
+
+  library.push(newObj);
+  return newObj;
+}
+
+const newBook = addBook("The Hobbit", "J.R.R. Tolkien", 1937, 310);
+console.log(newBook);
+console.log(library.length);
