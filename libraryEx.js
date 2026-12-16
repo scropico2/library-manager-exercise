@@ -68,7 +68,28 @@ function getUnreadBooks() {
   return library.filter((book) => !book.isRead);
 }
 
-console.log(findByTitle("Dune"));
-console.log(findByTitle("Not a real book"));
-console.log(getBooksByAuthor("Frank Herbert"));
-console.log(getUnreadBooks().length);
+// console.log(findByTitle("Dune"));
+// console.log(findByTitle("Not a real book"));
+// console.log(getBooksByAuthor("Frank Herbert"));
+// console.log(getUnreadBooks().length);
+
+// STEP 5 (Changing Objects)
+
+function finishBook(title, rating) {
+  const book = findByTitle(title);
+  if (!book) {
+    return false;
+  }
+  if (rating < 1 || rating > 5) {
+    return false;
+  }
+  book.isRead = true;
+  book.rating = rating;
+
+  return true;
+}
+
+console.log(finishBook("The Hobbit", 4));
+console.log(finishBook("The Hobbit", 9));
+console.log(finishBook("Nope", 3));
+console.log(findByTitle("The Hobbit"));
