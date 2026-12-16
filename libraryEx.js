@@ -50,5 +50,25 @@ function addBook(title, author, year, pages) {
 }
 
 const newBook = addBook("The Hobbit", "J.R.R. Tolkien", 1937, 310);
+
 console.log(newBook);
 console.log(library.length);
+
+// STEP 4  array methods  find / filter
+
+function findByTitle(title) {
+  return library.find((book) => book.title === title);
+}
+
+function getBooksByAuthor(author) {
+  return library.filter((book) => book.author === author);
+}
+
+function getUnreadBooks() {
+  return library.filter((book) => !book.isRead);
+}
+
+console.log(findByTitle("Dune"));
+console.log(findByTitle("Not a real book"));
+console.log(getBooksByAuthor("Frank Herbert"));
+console.log(getUnreadBooks().length);
