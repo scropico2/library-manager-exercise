@@ -89,7 +89,92 @@ function finishBook(title, rating) {
   return true;
 }
 
-console.log(finishBook("The Hobbit", 4));
-console.log(finishBook("The Hobbit", 9));
-console.log(finishBook("Nope", 3));
-console.log(findByTitle("The Hobbit"));
+// console.log(finishBook("The Hobbit", 4));
+// console.log(finishBook("The Hobbit", 9));
+// console.log(finishBook("Nope", 3));
+// console.log(findByTitle("The Hobbit"));
+
+// STEP 6 MAP/ REDUCE
+
+function getAllTitles() {
+  return library.map((book) => book.title);
+}
+
+function getTotalPages() {
+  return library.reduce((total, book) => total + book.pages, 0);
+}
+
+function getAverageRating() {
+  const rated = library.filter((book) => book.rating !== null);
+  if (rated.length === 0) return 0;
+
+  const sum = rated.reduce((total, book) => total + book.rating, 0);
+  return Math.round((sum / rated.length) * 10) / 10;
+}
+
+// console.log(getAllTitles());
+// console.log(getTotalPages());
+// console.log(getAverageRating());
+
+// STEP 7
+
+// SORTING
+
+function sortByYear() {
+  return [...library].sort((a, b) => a.year - b.year);
+}
+function sortByPages() {
+  return [...library].sort((a, b) => b.pages - a.pages);
+}
+// console.log(sortByYear().map((book) => book.year));
+// console.log(sortByPages().map((book) => book.pages));
+// console.log(library[0].title);
+
+// STEP 8
+//REMOVING FROM ARRAY
+
+function removeBook(id) {
+  const index = library.findIndex((book) => book.id === id);
+  if (index === -1) return false;
+  library.splice(index, 1);
+  return true;
+}
+// console.log(removeBook(1)); // EXPECTED: true
+// console.log(removeBook(999)); // EXPECTED: false
+// console.log(library.length);
+
+// STEP 9
+// RETURNING AN OBJECT:
+
+function getStats() {
+  const readBooks = library.filter((book) => book.read).length;
+  return {
+    totalBooks: library.length,
+    readBooks: readBooks,
+    unreadBooks: library.length - readBooks,
+    totalPages: getTotalPages(),
+    averageRating: getAverageRating(),
+    longestBook: sortByPages()[0].title,
+    oldestBook: sortByYear()[0].title,
+  };
+}
+
+console.log(getStats());
+
+// STEP 10
+
+function printReport() {
+  const stats = getStats();
+
+  console.log("===== LIBRARY REPORT =====");
+  console.log(`Books: ${stats.totalBooks} (${stats.readBooks} read, ${stats.unreadBooks} unread)`);
+  console.log(`Total pages: ${stats.totalPages}`);
+  console.log(`Average rating: ${stats.averageRating}`);
+  console.log(`Longest: ${stats.longestBook}`);
+  console.log(`Oldest: ${stats.oldestBook}`);
+  console.log("==========================");
+}
+
+// At the very bottom of the file:
+printLibrary();
+printReport();
